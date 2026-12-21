@@ -1,0 +1,18 @@
+name: Trading skill examples
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  examples:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tests -v
+      - name: Run each offline example
+        run: |
+          for example in skills/*/scripts/example.py
+          do
+            python3 "$example"
+          done
