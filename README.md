@@ -11,7 +11,7 @@ Built by [FairVenue](https://fairvenue.xyz/), an AI-first trading testnet. Its A
 Install the fee calculator with the [Skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-npx skills add FairVenue/trading-skills --skill trading-fee-calculator
+npx skills add FairVenue/trading-fee-calculator
 ```
 
 Ask your agent to run a comparison.
@@ -34,43 +34,49 @@ These synthetic fills isolate trading fees. One basis point (bp) is 0.01%. For a
 
 ## Choose a skill
 
-Use the linked name with `--skill`. Each folder works independently.
+Each skill has its own GitHub repository. Follow the repository link for the install command and a ready-to-use prompt. The instructions column opens the same skill in this collection.
+
+To install a different skill, use its repository name.
+
+```sh
+npx skills add FairVenue/quantitative-research
+```
 
 ### Plan and size a trade
 
-| Skill | What your agent can do |
-| --- | --- |
-| [`trade-skill`](skills/trade-skill/SKILL.md) | Build a trade plan with a net reward-to-risk ratio. |
-| [`position-sizer`](skills/position-sizer/SKILL.md) | Size a position using a loss budget and lot size. |
-| [`trading-fee-calculator`](skills/trading-fee-calculator/SKILL.md) | Compare maker, taker and profit-linked trading fees. |
-| [`risk-metrics-calculation`](skills/risk-metrics-calculation/SKILL.md) | Measure drawdown, recovery and realized tail losses. |
+| Repository | What your agent can do | Instructions |
+| --- | --- | --- |
+| [`trade-skill`](https://github.com/FairVenue/trade-skill) | Build a trade plan with a net reward-to-risk ratio. | [SKILL.md](skills/trade-skill/SKILL.md) |
+| [`position-sizer`](https://github.com/FairVenue/position-sizer) | Size a position using a loss budget and lot size. | [SKILL.md](skills/position-sizer/SKILL.md) |
+| [`trading-fee-calculator`](https://github.com/FairVenue/trading-fee-calculator) | Compare maker, taker and profit-linked trading fees. | [SKILL.md](skills/trading-fee-calculator/SKILL.md) |
+| [`risk-metrics-calculation`](https://github.com/FairVenue/risk-metrics-calculation) | Measure drawdown, recovery and realized tail losses. | [SKILL.md](skills/risk-metrics-calculation/SKILL.md) |
 
 ### Research a strategy
 
-| Skill | What your agent can do |
-| --- | --- |
-| [`quantitative-research`](skills/quantitative-research/SKILL.md) | Test whether a trading signal adds value after turnover. |
-| [`backtesting-trading-strategies`](skills/backtesting-trading-strategies/SKILL.md) | Backtest delayed signals with explicit fill costs. |
-| [`trading-signal-analysis`](skills/trading-signal-analysis/SKILL.md) | Evaluate trading signals against a base rate and costs. |
-| [`technical-analysis`](skills/technical-analysis/SKILL.md) | Check a breakout against the prior range and spread. |
-| [`stock-analysis`](skills/stock-analysis/SKILL.md) | Measure an earnings reaction against its benchmark. |
+| Repository | What your agent can do | Instructions |
+| --- | --- | --- |
+| [`quantitative-research`](https://github.com/FairVenue/quantitative-research) | Test whether a trading signal adds value after turnover. | [SKILL.md](skills/quantitative-research/SKILL.md) |
+| [`backtesting-trading-strategies`](https://github.com/FairVenue/backtesting-trading-strategies) | Backtest delayed signals with explicit fill costs. | [SKILL.md](skills/backtesting-trading-strategies/SKILL.md) |
+| [`trading-signal-analysis`](https://github.com/FairVenue/trading-signal-analysis) | Evaluate trading signals against a base rate and costs. | [SKILL.md](skills/trading-signal-analysis/SKILL.md) |
+| [`technical-analysis`](https://github.com/FairVenue/technical-analysis) | Check a breakout against the prior range and spread. | [SKILL.md](skills/technical-analysis/SKILL.md) |
+| [`stock-analysis`](https://github.com/FairVenue/stock-analysis) | Measure an earnings reaction against its benchmark. | [SKILL.md](skills/stock-analysis/SKILL.md) |
 
 ### Build and evaluate a trading bot
 
-| Skill | What your agent can do |
-| --- | --- |
-| [`crypto-trading-bot`](skills/crypto-trading-bot/SKILL.md) | Reconcile partial fills when a trading bot reconnects. |
-| [`trade-execution`](skills/trade-execution/SKILL.md) | Estimate VWAP and partial fills from order book depth. |
-| [`market-making`](skills/market-making/SKILL.md) | Measure passive fills with markouts and inventory. |
-| [`funding-rate-arbitrage`](skills/funding-rate-arbitrage/SKILL.md) | Model spot and perpetual carry after all four fills. |
-| [`crypto-arbitrage-monitor`](skills/crypto-arbitrage-monitor/SKILL.md) | Filter cross-venue spreads by size and total cost. |
+| Repository | What your agent can do | Instructions |
+| --- | --- | --- |
+| [`crypto-trading-bot`](https://github.com/FairVenue/crypto-trading-bot) | Reconcile partial fills when a trading bot reconnects. | [SKILL.md](skills/crypto-trading-bot/SKILL.md) |
+| [`trade-execution`](https://github.com/FairVenue/trade-execution) | Estimate VWAP and partial fills from order book depth. | [SKILL.md](skills/trade-execution/SKILL.md) |
+| [`market-making`](https://github.com/FairVenue/market-making) | Measure passive fills with markouts and inventory. | [SKILL.md](skills/market-making/SKILL.md) |
+| [`funding-rate-arbitrage`](https://github.com/FairVenue/funding-rate-arbitrage) | Model spot and perpetual carry after all four fills. | [SKILL.md](skills/funding-rate-arbitrage/SKILL.md) |
+| [`crypto-arbitrage-monitor`](https://github.com/FairVenue/crypto-arbitrage-monitor) | Filter cross-venue spreads by size and total cost. | [SKILL.md](skills/crypto-arbitrage-monitor/SKILL.md) |
 
 ### Review performance
 
-| Skill | What your agent can do |
-| --- | --- |
-| [`trading-journal`](skills/trading-journal/SKILL.md) | Attribute net trading results to setups and costs. |
-| [`portfolio-rebalancing`](skills/portfolio-rebalancing/SKILL.md) | Compare allocation drift with the cost of rebalancing. |
+| Repository | What your agent can do | Instructions |
+| --- | --- | --- |
+| [`trading-journal`](https://github.com/FairVenue/trading-journal) | Attribute net trading results to setups and costs. | [SKILL.md](skills/trading-journal/SKILL.md) |
+| [`portfolio-rebalancing`](https://github.com/FairVenue/portfolio-rebalancing) | Compare allocation drift with the cost of rebalancing. | [SKILL.md](skills/portfolio-rebalancing/SKILL.md) |
 
 ## From research to a testnet run
 
