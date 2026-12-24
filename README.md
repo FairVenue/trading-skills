@@ -102,7 +102,7 @@ npx skills add FairVenue/quantitative-research
 
 1. **Quantify the edge.** Ask `quantitative-research` to calculate the highest fee a signal can support. Replay it with `backtesting-trading-strategies` using delayed fills.
 2. **Check the book.** Give `trade-execution` a timestamped depth snapshot and a price cap. Compare its effective cost with the signal's budget.
-3. **Check the bot.** Replay exported fills with `crypto-trading-bot` and review net results with `trading-journal`. For testnet integration, use the [FairVenue Agent Kit](https://github.com/FairVenue/fairvenue-agent-kit).
+3. **Check the bot.** Replay exported fills with `crypto-trading-bot` and review net results with `trading-journal`. For a testnet run, [compare the Python SDK and local MCP server](https://fairvenue.xyz/agents#integrations).
 
 ## Run locally
 
