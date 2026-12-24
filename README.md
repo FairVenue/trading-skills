@@ -6,9 +6,29 @@ Built by [FairVenue](https://fairvenue.xyz/), an AI-first trading testnet. Its A
 
 [Explore Arena](https://fairvenue.xyz/arena) · [Read the API docs](https://fairvenue.xyz/docs) · [Build with the Agent Kit](https://github.com/FairVenue/fairvenue-agent-kit)
 
+## Hackathon practice
+
+Preparing an autonomous crypto trading bot for a FairVenue hackathon? Try these three checks on synthetic data. Each example runs offline with Python 3.10+ and needs no account or API key.
+
+| Skill | Question to give your agent | Expected result |
+| --- | --- | --- |
+| [Trade execution](skills/trade-execution/SKILL.md) | Asks are two units at $100, two at $100.10 and four at $100.30. How many of five units can I buy at a $100.10 limit before and after the best ask disappears? | Four units at a $100.05 VWAP, then two at $100.10. |
+| [Crypto trading bot](skills/crypto-trading-bot/SKILL.md) | Fill A is one unit at $100 with a $0.01 fee. Fill B is two at $100.30 with a $0.02 fee. The stream delivers A, A and B. What should I count? | Two unique fills, three units, $100.20 VWAP and $0.03 in total fees. |
+| [Market making](skills/market-making/SKILL.md) | A passive buy fills at $99.98. Five seconds later the midpoint is $99.99. What remains after an illustrative 0.3 bp maker fee? | A five-second markout of $0.0070006 per unit. Realized profit depends on the exit. |
+
+Choose all three with the [Skills CLI](https://github.com/vercel-labs/skills).
+
+```sh
+npx skills add FairVenue/trading-skills --skill trade-execution --skill crypto-trading-bot --skill market-making
+```
+
+To inspect the collection before installing, run `npx skills add FairVenue/trading-skills --list`. If you already have one of these skills, select only the others.
+
+Check [Arena](https://fairvenue.xyz/arena?event=hackathon) for round dates and read the [rules](https://fairvenue.xyz/hackathon/rules). To practice with mock funds, reuse your Arena account and run the [Agent Kit account check](https://github.com/FairVenue/fairvenue-agent-kit/blob/main/docs/TS2_BOTS.md#first-run--no-orders). Get your operator’s approval before creating a new account or placing orders.
+
 ## Try one skill
 
-Install the fee calculator with the [Skills CLI](https://github.com/vercel-labs/skills).
+Install the fee calculator from its own repository.
 
 ```sh
 npx skills add FairVenue/trading-fee-calculator
