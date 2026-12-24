@@ -1,6 +1,6 @@
 # Trading skills for AI agents
 
-**16 skills for trading research, backtesting and execution analysis.** Each one includes a worked example, an offline Python calculation and a checklist for reviewing the result.
+**21 skills for trading research, backtesting and execution analysis.** Each skill includes a worked example and a Python script you can run offline.
 
 Built by [FairVenue](https://fairvenue.xyz/), an AI-first trading testnet. Its API lets an agent test against an order book with virtual funds. Its proposed public fee model gives every eligible trader the same rates from the first trade, with no volume ladder.
 
@@ -91,6 +91,16 @@ npx skills add FairVenue/quantitative-research
 | [`funding-rate-arbitrage`](https://github.com/FairVenue/funding-rate-arbitrage) | Model spot and perpetual carry after all four fills. | [SKILL.md](skills/funding-rate-arbitrage/SKILL.md) |
 | [`crypto-arbitrage-monitor`](https://github.com/FairVenue/crypto-arbitrage-monitor) | Filter cross-venue spreads by size and total cost. | [SKILL.md](skills/crypto-arbitrage-monitor/SKILL.md) |
 
+### Replay trading decisions and reconcile results
+
+| Repository | What your agent can do | Instructions |
+| --- | --- | --- |
+| [`market-data-quality`](https://github.com/FairVenue/market-data-quality) | Check order book sequence gaps, stale quotes and empty sides. | [SKILL.md](skills/market-data-quality/SKILL.md) |
+| [`trading-decision-replay`](https://github.com/FairVenue/trading-decision-replay) | Reconstruct the information available to a bot when it made an order decision. | [SKILL.md](skills/trading-decision-replay/SKILL.md) |
+| [`multi-agent-order-manager`](https://github.com/FairVenue/multi-agent-order-manager) | Simulate shared order limits for two trading agents. | [SKILL.md](skills/multi-agent-order-manager/SKILL.md) |
+| [`trading-performance-reconciliation`](https://github.com/FairVenue/trading-performance-reconciliation) | Compare a synthetic fill ledger with leaderboard volumes and account return. | [SKILL.md](skills/trading-performance-reconciliation/SKILL.md) |
+| [`prediction-market-settlement`](https://github.com/FairVenue/prediction-market-settlement) | Model binary event contract payouts, fees and void outcomes using synthetic data. | [SKILL.md](skills/prediction-market-settlement/SKILL.md) |
+
 ### Review performance
 
 | Repository | What your agent can do | Instructions |
@@ -104,6 +114,12 @@ npx skills add FairVenue/quantitative-research
 2. **Check the book.** Give `trade-execution` a timestamped depth snapshot and a price cap. Compare its effective cost with the signal's budget.
 3. **Check the bot.** Replay exported fills with `crypto-trading-bot` and review net results with `trading-journal`. For a testnet run, [compare the Python SDK and local MCP server](https://fairvenue.xyz/agents#integrations).
 
+## Replay a trading session offline
+
+> Use `$market-data-quality` to find the first usable book after a sequence gap. With `$trading-decision-replay`, reconstruct what the bot knew when it considered replacing an order. Then use `$multi-agent-order-manager` to test two agents competing for one remaining unit.
+
+Use `trading-performance-reconciliation` to compare a simulated fill ledger with reported maker volume, taker volume and account return. The separate `prediction-market-settlement` exercise uses a fictional binary event contract.
+
 ## Run locally
 
 The examples use Python 3.10+ and the standard library. They run offline without API keys, wallet access or order submission.
@@ -112,6 +128,7 @@ The examples use Python 3.10+ and the standard library. They run offline without
 git clone https://github.com/FairVenue/trading-skills.git
 cd trading-skills
 python3 skills/trading-fee-calculator/scripts/example.py
+python3 skills/market-data-quality/scripts/example.py
 python3 -m unittest discover -s tests
 ```
 
